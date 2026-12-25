@@ -1,0 +1,21 @@
+# CrewAI + local Ollama support
+crewai==1.15.52
+litellm==1.113.5
+ollama==0.6.5
+
+# MCP & RAG
+mcp==1.30.0
+chromadb==1.5.9
+
+# Utils
+python-dotenv==1.2.4
+requests==2.34.2
+
+# Compatibility pins (to avoid crewai / chromadb conflicts)
+pydantic==2.12.5
+kubernetes==36.0.3
+opentelemetry-api==1.46.1
+opentelemetry-sdk==1.46.1
+opentelemetry-proto==1.46.1
+opentelemetry-exporter-otlp-proto-grpc==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.1

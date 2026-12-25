@@ -1,0 +1,25 @@
+# LangGraph / LangChain / LangSmith
+langgraph==1.3.5
+langgraph-checkpoint-sqlite==3.2.0
+langchain==1.7.1
+langchain-core==1.9.6
+langchain-ollama==1.2.0
+langchain-mcp-adapters==0.3.2
+langsmith==0.18.2
+
+# Local LLM & MCP
+ollama==0.6.5
+mcp==1.30.0
+
+# RAG & Validation
+chromadb==1.5.9
+pydantic==2.14.4
+
+# Utils & Async SQLite
+aiosqlite==0.22.1
+python-dotenv==1.2.4
+requests==2.34.2
+
+# Testing
+pytest==9.2.0
+pytest-asyncio==1.5.0

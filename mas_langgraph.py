@@ -19,6 +19,7 @@ from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 
+from observability import configure_observability
 from guardrails import RateLimiter, check_input_injection, redact_pii
 from mas_nodes import (
     analyst_node,
@@ -32,6 +33,7 @@ from mas_state import MsSearchPlan, ProteomicsState, RouteDecision
 from trajectory_logger import TrajectoryLogger
 
 load_dotenv()
+configure_observability()
 
 BASE_DIR = Path(__file__).resolve().parent
 MCP_SERVER_PATH = BASE_DIR / "mcp_server.py"

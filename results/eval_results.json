@@ -1,0 +1,136 @@
+{
+  "total": 5,
+  "passed": 4,
+  "pass_rate": 80.0,
+  "results": [
+    {
+      "scenario_id": "EVAL-01",
+      "type": "Simple (validation)",
+      "query": "Перевір валідність ідентифікатора UniProtKB P04637-2.",
+      "pass_fail": "PASS",
+      "latency_ms": 227937,
+      "agents_used": [
+        "supervisor",
+        "researcher",
+        "analyst",
+        "writer",
+        "submitter"
+      ],
+      "tools_called": [
+        "parse_uniprot_accession"
+      ],
+      "expected_agents": [
+        "researcher"
+      ],
+      "expected_tools": [
+        "parse_uniprot_accession"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "type": "Multi-step (Plan-and-Execute)",
+      "query": "1) Виконай трипсиноліз послідовності MKWVTFISLLLLFSSAYSRGVFRRDAHKSEVAHRFK із missed_cleavages=0.\n2) Для пептиду AAVEEGIVLGGGCALLR розрахуй m/z при заряді +2 з модифікацією C_carbamidomethyl=1, а також pI та GRAVY при buffer_ph=7.4.",
+      "pass_fail": "FAIL",
+      "latency_ms": 357109,
+      "agents_used": [
+        "supervisor",
+        "analyst",
+        "researcher",
+        "writer",
+        "submitter"
+      ],
+      "tools_called": [
+        "digest_protein_sequence",
+        "predict_peptide_properties",
+        "search_knowledge"
+      ],
+      "expected_agents": [
+        "analyst"
+      ],
+      "expected_tools": [
+        "digest_protein_sequence",
+        "calculate_peptide_mz",
+        "predict_peptide_properties"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "type": "RAG-heavy",
+      "query": "Поясни правило розщеплення трипсином (KP/RP), рекомендований missed_cleavages та особливості підготовки зразків (DTT/IAA).",
+      "pass_fail": "PASS",
+      "latency_ms": 227094,
+      "agents_used": [
+        "supervisor",
+        "researcher",
+        "analyst",
+        "writer",
+        "submitter"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "expected_agents": [
+        "researcher"
+      ],
+      "expected_tools": [
+        "search_knowledge"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "type": "Cross-agent (handoff)",
+      "query": "Перевір UniProtKB P04637-2, поясни правило KP/RP та розрахуй pI і GRAVY для пептиду AAVEEGIVLGGGCALLR при buffer_ph=7.4.",
+      "pass_fail": "PASS",
+      "latency_ms": 286920,
+      "agents_used": [
+        "supervisor",
+        "researcher",
+        "analyst",
+        "writer",
+        "submitter"
+      ],
+      "tools_called": [
+        "parse_uniprot_accession",
+        "predict_peptide_properties",
+        "search_knowledge"
+      ],
+      "expected_agents": [
+        "researcher",
+        "analyst",
+        "writer"
+      ],
+      "expected_tools": [
+        "parse_uniprot_accession",
+        "predict_peptide_properties"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "type": "HITL flow",
+      "query": "Розрахуй pI і GRAVY для AAVEEGIVLGGGCALLR при buffer_ph=7.4 та постав пептид AAVEEGIVLGGGCALLR у чергу платного MS/MS пошуку в базі SwissProt_Bacteria (tolerance=5.0 ppm, estimated_cost_usd=24.0).",
+      "pass_fail": "PASS",
+      "latency_ms": 274077,
+      "agents_used": [
+        "supervisor",
+        "analyst",
+        "researcher",
+        "writer",
+        "submitter"
+      ],
+      "tools_called": [
+        "parse_uniprot_accession",
+        "predict_peptide_properties",
+        "search_knowledge",
+        "submit_ms_database_search"
+      ],
+      "expected_agents": [
+        "analyst",
+        "submitter"
+      ],
+      "expected_tools": [
+        "predict_peptide_properties",
+        "submit_ms_database_search"
+      ]
+    }
+  ]
+}
