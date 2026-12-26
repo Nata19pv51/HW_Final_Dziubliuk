@@ -10,7 +10,6 @@ from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
 from guardrails import RateLimiter
 from mas_langgraph import (
-    BASE_DIR,
     CHECKPOINT_DB_PATH,
     MCP_SERVER_PATH,
     RESULTS_DIR,
