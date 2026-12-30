@@ -69,8 +69,8 @@ Input Guardrail -> supervisor -> researcher / analyst (Plan-and-Execute) / write
 2. **Ollama** із завантаженою локальною моделлю `gemma4:e2b`: `ollama pull gemma4:e2b`.
 
 ## Інструкція запуску
-1. Клонувати репозиторій: `git clone git@github.com:Nata19pv51/HW_Final_Dziubliuk.git`.
-2. Перейти в директорію: `cd HW_Final_Dziubliuk`.
+1. Клонувати репозиторій: `git clone git@github.com:Nata19pv51/Proteomics_MAS.git`.
+2. Перейти в директорію: `cd Proteomics_MAS`.
 3. Створити та активувати віртуальне середовище. Через конфлікти версій між `crewai` та `chromadb` (зокрема `pydantic`, `kubernetes`, `opentelemetry-*`) проєкт використовує два незалежних середовища:
 * **Основне середовище — LangGraph, MCP-сервер, Evals та тести:**
 ```bash
